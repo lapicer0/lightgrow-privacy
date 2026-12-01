@@ -9,3 +9,5 @@
 - Пакет: `com.gravitytech.lightgrow`
 - Версия: `1.0.10`
 - Контакт: gravitylogy@gmail.com
+
+The page automatically selects Russian or English based on the browser language; use the RU/EN switch in the header to change it.
