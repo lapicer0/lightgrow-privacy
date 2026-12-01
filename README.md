@@ -8,4 +8,4 @@
 
 - Пакет: `com.gravitytech.lightgrow`
 - Версия: `1.0.10`
-- Контакт: lapitsyn@gmail.com
+- Контакт: gravitylogy@gmail.com
