@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Политика конфиденциальности приложения LightGrow — люксметр для рассады. Приложение не собирает и не передаёт персональные данные.">
+  <meta name="theme-color" content="#0A0A0A">
+  <title>Политика конфиденциальности — LightGrow</title>
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --surface: #151515;
+      --surface-2: #1A1A1A;
+      --line: #2A2A2A;
+      --text: #F5F5F5;
+      --muted: #A8A8A8;
+      --dim: #777777;
+      --yellow: #FFC107;
+      --green: #4CAF50;
+      --radius: 20px;
+      --max: 880px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 520px at 50% -10%, rgba(255, 193, 7, 0.10), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--yellow); text-underline-offset: 3px; }
+    a:hover { color: #FFD54F; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -80px;
+      z-index: 10;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: #0A0A0A;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip:focus { top: 16px; }
+
+    .hero {
+      border-bottom: 1px solid var(--line);
+      padding: 56px 24px 40px;
+    }
+
+    .hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 34px;
+      color: var(--text);
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 34px;
+    }
+    .mark i {
+      display: block;
+      width: 5px;
+      border-radius: 4px;
+      background: var(--yellow);
+    }
+    .mark i:nth-child(1) { height: 18px; }
+    .mark i:nth-child(2) { height: 32px; width: 7px; }
+    .mark i:nth-child(3) { height: 23px; }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 193, 7, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 193, 7, 0.08);
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      font-weight: 900;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(17px, 2.4vw, 20px);
+      line-height: 1.55;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 24px;
+      color: var(--dim);
+      font-size: 14px;
+    }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 38px 24px 72px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      padding: 22px;
+      margin-bottom: 34px;
+      border: 1px solid rgba(76, 175, 80, 0.35);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.10), rgba(76, 175, 80, 0.03));
+    }
+
+    .summary-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(76, 175, 80, 0.16);
+      color: var(--green);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .summary strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+      font-size: 17px;
+    }
+    .summary p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .toc {
+      padding: 22px 24px;
+      margin-bottom: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .toc-title {
+      margin: 0 0 12px;
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 24px;
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .toc a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .toc a:hover { color: var(--yellow); }
+
+    section {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+
+    section:first-of-type { border-top: 0; padding-top: 0; }
+
+    h2 {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin: 0 0 14px;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+    }
+
+    .num {
+      color: var(--yellow);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 24px;
+    }
+
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+    li { margin: 6px 0; }
+    li::marker { color: var(--yellow); }
+
+    strong { color: var(--text); }
+
+    .callout {
+      margin: 18px 0;
+      padding: 18px 20px;
+      border-left: 3px solid var(--yellow);
+      border-radius: 0 14px 14px 0;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .callout strong { color: var(--text); }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 6px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 15px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--yellow);
+      background: var(--surface);
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td { color: var(--muted); }
+    td:first-child { color: var(--text); }
+
+    .ok { color: var(--green); font-weight: 700; }
+
+    .contact-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .contact-card p { margin: 0; color: var(--muted); }
+    .contact-card a {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #0A0A0A;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .contact-card a:hover { background: #FFD54F; color: #0A0A0A; }
+
+    .updated {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--dim);
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 24px 40px;
+      color: var(--dim);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-inner a { color: var(--muted); }
+
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .hero { padding: 36px 20px 30px; }
+      main { padding: 28px 20px 56px; }
+      .toc ol { grid-template-columns: 1fr; }
+      .summary { grid-template-columns: 36px 1fr; padding: 18px; }
+      .summary-icon { width: 36px; height: 36px; font-size: 18px; }
+      .contact-card { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; font-size: 12pt; }
+      .hero { border-color: #ddd; padding: 0 0 18px; }
+      .skip, .toc, .contact-card a, footer { display: none; }
+      main { max-width: none; padding: 18px 0 0; }
+      h1 { color: #111; font-size: 26pt; }
+      .lead, .meta, p, li, td { color: #333; }
+      .eyebrow { border-color: #bbb; color: #7a5b00; background: #fff; }
+      .summary, .callout, .contact-card { background: #f7f7f7; border-color: #ddd; }
+      section { border-color: #ddd; page-break-inside: avoid; }
+      h2 { color: #111; }
+      .num { color: #7a5b00; }
+      a { color: #111; text-decoration: underline; }
+      .table-wrap { border-color: #ddd; }
+      th { background: #f0f0f0; color: #111; }
+      td { border-color: #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <a class="brand" href="#" aria-label="LightGrow — на главную">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">LightGrow</span>
+      </a>
+
+      <span class="eyebrow">Документы</span>
+      <h1>Политика конфиденциальности</h1>
+      <p class="lead">
+        Что LightGrow делает с данными, какие датчики использует и почему ваши измерения
+        остаются только на телефоне.
+      </p>
+      <div class="meta">
+        <span>Последнее обновление: 1 декабря 2026 г.</span>
+        <span>Версия приложения: 1.0.10</span>
+        <span>Пакет: com.gravitytech.lightgrow</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="summary" role="note" aria-label="Кратко о политике">
+      <div class="summary-icon" aria-hidden="true">✓</div>
+      <div>
+        <strong>Коротко: приложение не собирает и не передаёт персональные данные.</strong>
+        <p>Нет интернета, камеры, рекламы, аналитики и аккаунта. Измерения хранятся в приватной папке приложения на вашем телефоне.</p>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="Содержание">
+      <p class="toc-title">Содержание</p>
+      <ol>
+        <li><a href="#intro">Введение</a></li>
+        <li><a href="#data">Какие данные использует приложение</a></li>
+        <li><a href="#use">Как используются данные</a></li>
+        <li><a href="#storage">Хранение</a></li>
+        <li><a href="#permissions">Разрешения</a></li>
+        <li><a href="#third-parties">Сторонние сервисы</a></li>
+        <li><a href="#security">Безопасность</a></li>
+        <li><a href="#children">Дети</a></li>
+        <li><a href="#changes">Изменения политики</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ol>
+    </nav>
+
+    <section id="intro">
+      <h2><span class="num">01</span>Введение</h2>
+      <p><strong>LightGrow</strong> — бесплатное Android-приложение для измерения освещённости. Настоящая политика объясняет, какие данные использует приложение и как они хранятся.</p>
+      <p>Приложение <strong>не собирает, не передаёт и не хранит</strong> персональные данные на серверах. Все измерения остаются на устройстве пользователя.</p>
+    </section>
+
+    <section id="data">
+      <h2><span class="num">02</span>Какие данные использует приложение</h2>
+      <p>Приложение работает с данными датчика освещённости:</p>
+      <ul>
+        <li>уровень освещённости в люксах;</li>
+        <li>время замера (timestamp);</li>
+        <li>модель устройства и версия Android.</li>
+      </ul>
+      <p>Эти данные нужны только для показаний, графика и статистики. Они не покидают устройство.</p>
+      <div class="callout"><strong>Приложение не использует камеру, микрофон, геолокацию, контакты и не имеет доступа в интернет.</strong></div>
+    </section>
+
+    <section id="use">
+      <h2><span class="num">03</span>Как используются данные</h2>
+      <ul>
+        <li>отображение текущего уровня света;</li>
+        <li>построение графика и статистики;</li>
+        <li>проверка, попадает ли освещённость в настроенную норму.</li>
+      </ul>
+      <p>Данные не используются для рекламы, аналитики или профилирования.</p>
+    </section>
+
+    <section id="storage">
+      <h2><span class="num">04</span>Хранение</h2>
+      <ul>
+        <li>Замеры: приватный файл <code>files/measurements.json</code>.</li>
+        <li>Настройки: приватный файл <code>files/settings.json</code>.</li>
+        <li>Формат: JSON; запись атомарная.</li>
+        <li>Срок хранения: 13 месяцев, затем старые записи удаляются автоматически.</li>
+        <li>Резервное копирование Android отключено (<code>allowBackup="false"</code>), данные не попадают в облако.</li>
+        <li>Пользователь может удалить все данные в разделе «Настройки → Очистить историю».</li>
+      </ul>
+    </section>
+
+    <section id="permissions">
+      <h2><span class="num">05</span>Разрешения</h2>
+      <p>Приложение <strong>не запрашивает опасных разрешений</strong>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Компонент</th><th>Разрешение</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Датчик освещённости (<code>Sensor.TYPE_LIGHT</code>)</td><td><span class="ok">Не требуется</span></td></tr>
+            <tr><td>Камера</td><td>Не используется и не запрашивается</td></tr>
+            <tr><td>Интернет</td><td>Не используется</td></tr>
+            <tr><td>Хранилище</td><td>Только приватный каталог приложения</td></tr>
+            <tr><td>Уведомления</td><td>Не используются</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="third-parties">
+      <h2><span class="num">06</span>Сторонние сервисы</h2>
+      <p>Приложение:</p>
+      <ul>
+        <li>не содержит рекламы;</li>
+        <li>не использует аналитику и трекеры;</li>
+        <li>не использует сторонние SDK;</li>
+        <li>работает офлайн;</li>
+        <li>не требует регистрации и аккаунта.</li>
+      </ul>
+    </section>
+
+    <section id="security">
+      <h2><span class="num">07</span>Безопасность</h2>
+      <p>Данные хранятся в приватном каталоге приложения, недоступном другим приложениям без root-доступа. Поскольку данные не передаются по сети, риск утечки минимален.</p>
+    </section>
+
+    <section id="children">
+      <h2><span class="num">08</span>Дети</h2>
+      <p>Приложение не ориентировано на детей младше 13 лет и не собирает персональные данные.</p>
+    </section>
+
+    <section id="changes">
+      <h2><span class="num">09</span>Изменения политики</h2>
+      <p>При изменении политики новая версия публикуется в Google Play и в репозитории проекта. Дата обновления указана в начале документа.</p>
+    </section>
+
+    <section id="contacts">
+      <h2><span class="num">10</span>Контакты</h2>
+      <p>По вопросам конфиденциальности и работы приложения:</p>
+      <div class="contact-card">
+        <div>
+          <p><strong>Email:</strong> <a href="mailto:lapitsyn@gmail.com">lapitsyn@gmail.com</a></p>
+          <p>LightGrow — бесплатный люксметр для рассады</p>
+        </div>
+        <a href="mailto:lapitsyn@gmail.com">Написать</a>
+      </div>
+      <p class="updated">Политика действует с 1 декабря 2026 г. для LightGrow 1.0.10.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 LightGrow · GravityTech</span>
+      <span><a href="#content">Наверх ↑</a></span>
+    </div>
+  </footer>
+</body>
+</html>
