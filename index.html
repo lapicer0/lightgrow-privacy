@@ -1,16 +1,40 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Политика конфиденциальности приложения LightGrow — люксметр для рассады. Приложение не собирает и не передаёт персональные данные.">
+  <meta name="description" content="Privacy Policy for LightGrow, a plant light meter. The app does not collect or transmit personal data.">
   <meta name="theme-color" content="#0A0A0A">
   <link rel="canonical" href="https://lapicer0.github.io/lightgrow-privacy/">
+  <link rel="alternate" hreflang="ru" href="https://lapicer0.github.io/lightgrow-privacy/?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://lapicer0.github.io/lightgrow-privacy/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://lapicer0.github.io/lightgrow-privacy/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Политика конфиденциальности — LightGrow">
-  <meta property="og:description" content="Приложение LightGrow не собирает и не передаёт персональные данные. Измерения остаются на телефоне.">
+  <meta property="og:title" content="Privacy Policy — LightGrow">
+  <meta property="og:description" content="LightGrow does not collect or transmit personal data. Measurements stay on your phone.">
   <meta property="og:url" content="https://lapicer0.github.io/lightgrow-privacy/">
-  <title>Политика конфиденциальности — LightGrow</title>
+  <title>Privacy Policy — LightGrow</title>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var requested = (params.get('lang') || '').toLowerCase();
+      var stored = null;
+      try { stored = localStorage.getItem('lightgrow-policy-lang'); } catch (e) {}
+      var lang = requested === 'ru' || requested === 'en' ? requested : stored;
+      if (lang !== 'ru' && lang !== 'en') {
+        var languages = navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || ''];
+        lang = languages.some(function (item) {
+          return /^ru([-_]|$)/i.test(item || '');
+        }) ? 'ru' : 'en';
+      }
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+    })();
+  </script>
+
   <style>
     :root {
       --bg: #0A0A0A;
@@ -385,162 +409,432 @@
       th { background: #f0f0f0; color: #111; }
       td { border-color: #ddd; }
     }
-  </style>
+  
+    main#content { max-width: none; padding: 0; }
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 24px;
+      background: rgba(10, 10, 10, 0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .topbar .brand { margin-bottom: 0; }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      flex: none;
+    }
+    .lang-switch a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+    }
+    .lang-switch a:hover { color: var(--text); }
+    .lang-switch a[aria-current="page"] {
+      background: var(--yellow);
+      color: #0A0A0A;
+    }
+    .page-body {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 38px 24px 72px;
+    }
+    .page { padding: 0; border-top: 0; }
+    html[data-lang="ru"] .page[data-page="en"],
+    html[data-lang="en"] .page[data-page="ru"] { display: none; }
+    @media (max-width: 640px) {
+      .topbar { padding: 14px 20px; }
+      .topbar .brand-name { font-size: 21px; }
+      .page-body { padding: 28px 20px 56px; }
+    }
+    @media print {
+      .topbar { display: none; }
+      .page-body { max-width: none; padding: 0; }
+      html[data-lang="ru"] .page[data-page="en"],
+      html[data-lang="en"] .page[data-page="ru"] { display: none; }
+    }
+</style>
 </head>
 <body>
-  <a class="skip" href="#content">Перейти к содержанию</a>
+  <a class="skip" href="#content" data-skip>Skip to content</a>
 
-  <header class="hero">
-    <div class="hero-inner">
-      <a class="brand" href="#" aria-label="LightGrow — на главную">
+  <header class="topbar">
+    <div class="topbar-inner">
+
+      <a class="brand" href="#" aria-label="LightGrow">
         <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="brand-name">LightGrow</span>
       </a>
 
-      <span class="eyebrow">Документы</span>
-      <h1>Политика конфиденциальности</h1>
-      <p class="lead">
-        Что LightGrow делает с данными, какие датчики использует и почему ваши измерения
-        остаются только на телефоне.
-      </p>
-      <div class="meta">
-        <span>Последнее обновление: 1 декабря 2026 г.</span>
-        <span>Версия приложения: 1.0.10</span>
-        <span>Пакет: com.gravitytech.lightgrow</span>
-      </div>
+      <nav class="lang-switch" aria-label="Language / Язык">
+        <a href="?lang=ru" data-set-lang="ru" lang="ru" hreflang="ru" aria-label="Русский">RU</a>
+        <a href="?lang=en" data-set-lang="en" lang="en" hreflang="en" aria-current="page" aria-label="English">EN</a>
+      </nav>
+
     </div>
   </header>
 
   <main id="content">
-    <div class="summary" role="note" aria-label="Кратко о политике">
-      <div class="summary-icon" aria-hidden="true">✓</div>
-      <div>
-        <strong>Коротко: приложение не собирает и не передаёт персональные данные.</strong>
-        <p>Нет интернета, камеры, рекламы, аналитики и аккаунта. Измерения хранятся в приватной папке приложения на вашем телефоне.</p>
+    <section class="page" data-page="ru" lang="ru">
+
+    <header class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">Документы</span>
+        <h1>Политика конфиденциальности</h1>
+        <p class="lead">Что LightGrow делает с данными, какие датчики использует и почему ваши измерения остаются только на телефоне.</p>
+        <div class="meta">
+          <span>Последнее обновление: 1 декабря 2026 г.</span>
+          <span>Версия приложения: 1.0.10</span>
+          <span>Пакет: com.gravitytech.lightgrow</span>
+        </div>
       </div>
+    </header>
+
+    <div class="page-body">
+      <div class="summary" role="note" aria-label="Кратко о политике">
+        <div class="summary-icon" aria-hidden="true">✓</div>
+        <div>
+          <strong>Коротко: приложение не собирает и не передаёт персональные данные.</strong>
+          <p>Нет интернета, камеры, рекламы, аналитики и аккаунта. Измерения хранятся в приватной папке приложения на вашем телефоне.</p>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Содержание">
+        <p class="toc-title">Содержание</p>
+        <ol>
+          <li><a href="#ru-intro">Введение</a></li>
+          <li><a href="#ru-data">Какие данные использует приложение</a></li>
+          <li><a href="#ru-use">Как используются данные</a></li>
+          <li><a href="#ru-storage">Хранение</a></li>
+          <li><a href="#ru-permissions">Разрешения</a></li>
+          <li><a href="#ru-third-parties">Сторонние сервисы</a></li>
+          <li><a href="#ru-security">Безопасность</a></li>
+          <li><a href="#ru-children">Дети</a></li>
+          <li><a href="#ru-changes">Изменения политики</a></li>
+          <li><a href="#ru-contacts">Контакты</a></li>
+        </ol>
+      </nav>
+
+      <section id="ru-intro">
+        <h2><span class="num">01</span>Введение</h2>
+        <p><strong>LightGrow</strong> — бесплатное Android-приложение для измерения освещённости. Настоящая политика объясняет, какие данные использует приложение и как они хранятся.</p>
+        <p>Приложение <strong>не собирает, не передаёт и не хранит</strong> персональные данные на серверах. Все измерения остаются на устройстве пользователя.</p>
+      </section>
+
+      <section id="ru-data">
+        <h2><span class="num">02</span>Какие данные использует приложение</h2>
+        <p>Приложение работает с данными датчика освещённости:</p>
+        <ul>
+          <li>уровень освещённости в люксах;</li>
+          <li>время замера (timestamp);</li>
+          <li>модель устройства и версия Android.</li>
+        </ul>
+        <p>Эти данные нужны только для показаний, графика и статистики. Они не покидают устройство.</p>
+        <div class="callout"><strong>Приложение не использует камеру, микрофон, геолокацию, контакты и не имеет доступа в интернет.</strong></div>
+      </section>
+
+      <section id="ru-use">
+        <h2><span class="num">03</span>Как используются данные</h2>
+        <ul>
+          <li>отображение текущего уровня света;</li>
+          <li>построение графика и статистики;</li>
+          <li>проверка, попадает ли освещённость в настроенную норму.</li>
+        </ul>
+        <p>Данные не используются для рекламы, аналитики или профилирования.</p>
+      </section>
+
+      <section id="ru-storage">
+        <h2><span class="num">04</span>Хранение</h2>
+        <ul>
+          <li>Замеры: приватный файл <code>files/measurements.json</code>.</li>
+          <li>Настройки: приватный файл <code>files/settings.json</code>.</li>
+          <li>Формат: JSON; запись атомарная.</li>
+          <li>Срок хранения: 13 месяцев, затем старые записи удаляются автоматически.</li>
+          <li>Резервное копирование Android отключено (<code>allowBackup="false"</code>), данные не попадают в облако.</li>
+          <li>Пользователь может удалить все данные в разделе «Настройки → Очистить историю».</li>
+        </ul>
+      </section>
+
+      <section id="ru-permissions">
+        <h2><span class="num">05</span>Разрешения</h2>
+        <p>Приложение <strong>не запрашивает опасных разрешений</strong>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Компонент</th><th>Разрешение</th></tr></thead>
+            <tbody>
+              <tr><td>Датчик освещённости (<code>Sensor.TYPE_LIGHT</code>)</td><td><span class="ok">Не требуется</span></td></tr>
+              <tr><td>Камера</td><td>Не используется и не запрашивается</td></tr>
+              <tr><td>Интернет</td><td>Не используется</td></tr>
+              <tr><td>Хранилище</td><td>Только приватный каталог приложения</td></tr>
+              <tr><td>Уведомления</td><td>Не используются</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ru-third-parties">
+        <h2><span class="num">06</span>Сторонние сервисы</h2>
+        <p>Приложение:</p>
+        <ul>
+          <li>не содержит рекламы;</li>
+          <li>не использует аналитику и трекеры;</li>
+          <li>не использует сторонние SDK;</li>
+          <li>работает офлайн;</li>
+          <li>не требует регистрации и аккаунта.</li>
+        </ul>
+      </section>
+
+      <section id="ru-security">
+        <h2><span class="num">07</span>Безопасность</h2>
+        <p>Данные хранятся в приватном каталоге приложения, недоступном другим приложениям без root-доступа. Поскольку данные не передаются по сети, риск утечки минимален.</p>
+      </section>
+
+      <section id="ru-children">
+        <h2><span class="num">08</span>Дети</h2>
+        <p>Приложение не ориентировано на детей младше 13 лет и не собирает персональные данные.</p>
+      </section>
+
+      <section id="ru-changes">
+        <h2><span class="num">09</span>Изменения политики</h2>
+        <p>При изменении политики новая версия публикуется в Google Play и в репозитории проекта. Дата обновления указана в начале документа.</p>
+      </section>
+
+      <section id="ru-contacts">
+        <h2><span class="num">10</span>Контакты</h2>
+        <p>По вопросам конфиденциальности и работы приложения:</p>
+        <div class="contact-card">
+          <div>
+            <p><strong>Email:</strong> <a href="mailto:gravitylogy@gmail.com">gravitylogy@gmail.com</a></p>
+            <p>LightGrow — бесплатный люксметр для рассады</p>
+          </div>
+          <a href="mailto:gravitylogy@gmail.com">Написать</a>
+        </div>
+        <p class="updated">Политика действует с 1 декабря 2026 г. для LightGrow 1.0.10.</p>
+      </section>
     </div>
 
-    <nav class="toc" aria-label="Содержание">
-      <p class="toc-title">Содержание</p>
-      <ol>
-        <li><a href="#intro">Введение</a></li>
-        <li><a href="#data">Какие данные использует приложение</a></li>
-        <li><a href="#use">Как используются данные</a></li>
-        <li><a href="#storage">Хранение</a></li>
-        <li><a href="#permissions">Разрешения</a></li>
-        <li><a href="#third-parties">Сторонние сервисы</a></li>
-        <li><a href="#security">Безопасность</a></li>
-        <li><a href="#children">Дети</a></li>
-        <li><a href="#changes">Изменения политики</a></li>
-        <li><a href="#contacts">Контакты</a></li>
-      </ol>
-    </nav>
-
-    <section id="intro">
-      <h2><span class="num">01</span>Введение</h2>
-      <p><strong>LightGrow</strong> — бесплатное Android-приложение для измерения освещённости. Настоящая политика объясняет, какие данные использует приложение и как они хранятся.</p>
-      <p>Приложение <strong>не собирает, не передаёт и не хранит</strong> персональные данные на серверах. Все измерения остаются на устройстве пользователя.</p>
     </section>
 
-    <section id="data">
-      <h2><span class="num">02</span>Какие данные использует приложение</h2>
-      <p>Приложение работает с данными датчика освещённости:</p>
-      <ul>
-        <li>уровень освещённости в люксах;</li>
-        <li>время замера (timestamp);</li>
-        <li>модель устройства и версия Android.</li>
-      </ul>
-      <p>Эти данные нужны только для показаний, графика и статистики. Они не покидают устройство.</p>
-      <div class="callout"><strong>Приложение не использует камеру, микрофон, геолокацию, контакты и не имеет доступа в интернет.</strong></div>
-    </section>
+    <section class="page" data-page="en" lang="en">
 
-    <section id="use">
-      <h2><span class="num">03</span>Как используются данные</h2>
-      <ul>
-        <li>отображение текущего уровня света;</li>
-        <li>построение графика и статистики;</li>
-        <li>проверка, попадает ли освещённость в настроенную норму.</li>
-      </ul>
-      <p>Данные не используются для рекламы, аналитики или профилирования.</p>
-    </section>
-
-    <section id="storage">
-      <h2><span class="num">04</span>Хранение</h2>
-      <ul>
-        <li>Замеры: приватный файл <code>files/measurements.json</code>.</li>
-        <li>Настройки: приватный файл <code>files/settings.json</code>.</li>
-        <li>Формат: JSON; запись атомарная.</li>
-        <li>Срок хранения: 13 месяцев, затем старые записи удаляются автоматически.</li>
-        <li>Резервное копирование Android отключено (<code>allowBackup="false"</code>), данные не попадают в облако.</li>
-        <li>Пользователь может удалить все данные в разделе «Настройки → Очистить историю».</li>
-      </ul>
-    </section>
-
-    <section id="permissions">
-      <h2><span class="num">05</span>Разрешения</h2>
-      <p>Приложение <strong>не запрашивает опасных разрешений</strong>:</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Компонент</th><th>Разрешение</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Датчик освещённости (<code>Sensor.TYPE_LIGHT</code>)</td><td><span class="ok">Не требуется</span></td></tr>
-            <tr><td>Камера</td><td>Не используется и не запрашивается</td></tr>
-            <tr><td>Интернет</td><td>Не используется</td></tr>
-            <tr><td>Хранилище</td><td>Только приватный каталог приложения</td></tr>
-            <tr><td>Уведомления</td><td>Не используются</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="third-parties">
-      <h2><span class="num">06</span>Сторонние сервисы</h2>
-      <p>Приложение:</p>
-      <ul>
-        <li>не содержит рекламы;</li>
-        <li>не использует аналитику и трекеры;</li>
-        <li>не использует сторонние SDK;</li>
-        <li>работает офлайн;</li>
-        <li>не требует регистрации и аккаунта.</li>
-      </ul>
-    </section>
-
-    <section id="security">
-      <h2><span class="num">07</span>Безопасность</h2>
-      <p>Данные хранятся в приватном каталоге приложения, недоступном другим приложениям без root-доступа. Поскольку данные не передаются по сети, риск утечки минимален.</p>
-    </section>
-
-    <section id="children">
-      <h2><span class="num">08</span>Дети</h2>
-      <p>Приложение не ориентировано на детей младше 13 лет и не собирает персональные данные.</p>
-    </section>
-
-    <section id="changes">
-      <h2><span class="num">09</span>Изменения политики</h2>
-      <p>При изменении политики новая версия публикуется в Google Play и в репозитории проекта. Дата обновления указана в начале документа.</p>
-    </section>
-
-    <section id="contacts">
-      <h2><span class="num">10</span>Контакты</h2>
-      <p>По вопросам конфиденциальности и работы приложения:</p>
-      <div class="contact-card">
-        <div>
-          <p><strong>Email:</strong> <a href="mailto:gravitylogy@gmail.com">gravitylogy@gmail.com</a></p>
-          <p>LightGrow — бесплатный люксметр для рассады</p>
+    <header class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">Documents</span>
+        <h1>Privacy Policy</h1>
+        <p class="lead">What LightGrow does with data, which sensors it uses, and why your measurements stay on your phone.</p>
+        <div class="meta">
+          <span>Last updated: December 1, 2026</span>
+          <span>App version: 1.0.10</span>
+          <span>Package: com.gravitytech.lightgrow</span>
         </div>
-        <a href="mailto:gravitylogy@gmail.com">Написать</a>
       </div>
-      <p class="updated">Политика действует с 1 декабря 2026 г. для LightGrow 1.0.10.</p>
+    </header>
+
+    <div class="page-body">
+      <div class="summary" role="note" aria-label="Policy summary">
+        <div class="summary-icon" aria-hidden="true">✓</div>
+        <div>
+          <strong>In short: the app does not collect or transmit personal data.</strong>
+          <p>No internet, camera, ads, analytics or account. Measurements are stored in a private app folder on your phone.</p>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="Contents">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#en-intro">Introduction</a></li>
+          <li><a href="#en-data">What data the app uses</a></li>
+          <li><a href="#en-use">How data is used</a></li>
+          <li><a href="#en-storage">Storage</a></li>
+          <li><a href="#en-permissions">Permissions</a></li>
+          <li><a href="#en-third-parties">Third-party services</a></li>
+          <li><a href="#en-security">Security</a></li>
+          <li><a href="#en-children">Children</a></li>
+          <li><a href="#en-changes">Changes to this policy</a></li>
+          <li><a href="#en-contacts">Contact</a></li>
+        </ol>
+      </nav>
+
+      <section id="en-intro">
+        <h2><span class="num">01</span>Introduction</h2>
+        <p><strong>LightGrow</strong> is a free Android app for measuring illuminance. This policy explains what data the app uses and how it is stored.</p>
+        <p>The app <strong>does not collect, transmit or store</strong> personal data on servers. All measurements stay on the user's device.</p>
+      </section>
+
+      <section id="en-data">
+        <h2><span class="num">02</span>What data the app uses</h2>
+        <p>The app uses data from the light sensor:</p>
+        <ul>
+          <li>illuminance in lux;</li>
+          <li>measurement timestamp;</li>
+          <li>device model and Android version.</li>
+        </ul>
+        <p>This data is used only for readings, the chart and statistics. It does not leave the device.</p>
+        <div class="callout"><strong>The app does not use the camera, microphone, location or contacts, and has no internet access.</strong></div>
+      </section>
+
+      <section id="en-use">
+        <h2><span class="num">03</span>How data is used</h2>
+        <ul>
+          <li>displaying the current light level;</li>
+          <li>building the chart and statistics;</li>
+          <li>checking whether illuminance falls within the configured norm.</li>
+        </ul>
+        <p>Data is not used for advertising, analytics or profiling.</p>
+      </section>
+
+      <section id="en-storage">
+        <h2><span class="num">04</span>Storage</h2>
+        <ul>
+          <li>Measurements: private file <code>files/measurements.json</code>.</li>
+          <li>Settings: private file <code>files/settings.json</code>.</li>
+          <li>Format: JSON; writes are atomic.</li>
+          <li>Retention: 13 months, after which old records are deleted automatically.</li>
+          <li>Android backup is disabled (<code>allowBackup="false"</code>); data does not go to the cloud.</li>
+          <li>You can delete all data in Settings → Clear history.</li>
+        </ul>
+      </section>
+
+      <section id="en-permissions">
+        <h2><span class="num">05</span>Permissions</h2>
+        <p>The app <strong>does not request dangerous permissions</strong>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Component</th><th>Permission</th></tr></thead>
+            <tbody>
+              <tr><td>Light sensor (<code>Sensor.TYPE_LIGHT</code>)</td><td><span class="ok">Not required</span></td></tr>
+              <tr><td>Camera</td><td>Not used or requested</td></tr>
+              <tr><td>Internet</td><td>Not used</td></tr>
+              <tr><td>Storage</td><td>Private app directory only</td></tr>
+              <tr><td>Notifications</td><td>Not used</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="en-third-parties">
+        <h2><span class="num">06</span>Third-party services</h2>
+        <ul>
+          <li>no ads;</li>
+          <li>no analytics or trackers;</li>
+          <li>no third-party SDKs;</li>
+          <li>works offline;</li>
+          <li>no registration or account.</li>
+        </ul>
+      </section>
+
+      <section id="en-security">
+        <h2><span class="num">07</span>Security</h2>
+        <p>Data is stored in the app's private directory, which other apps cannot access without root. Because data is not sent over the network, the risk of a leak is minimal.</p>
+      </section>
+
+      <section id="en-children">
+        <h2><span class="num">08</span>Children</h2>
+        <p>The app is not intended for children under 13 and does not collect personal data.</p>
+      </section>
+
+      <section id="en-changes">
+        <h2><span class="num">09</span>Changes to this policy</h2>
+        <p>When this policy changes, a new version is published on Google Play and in the project repository. The update date is shown at the top of this page.</p>
+      </section>
+
+      <section id="en-contacts">
+        <h2><span class="num">10</span>Contact</h2>
+        <p>For privacy and app-related questions:</p>
+        <div class="contact-card">
+          <div>
+            <p><strong>Email:</strong> <a href="mailto:gravitylogy@gmail.com">gravitylogy@gmail.com</a></p>
+            <p>LightGrow — a free light meter for seedlings</p>
+          </div>
+          <a href="mailto:gravitylogy@gmail.com">Send email</a>
+        </div>
+        <p class="updated">This policy is effective from December 1, 2026 for LightGrow 1.0.10.</p>
+      </section>
+    </div>
+
     </section>
   </main>
 
   <footer>
     <div class="footer-inner">
       <span>© 2026 LightGrow · GravityTech</span>
-      <span><a href="#content">Наверх ↑</a></span>
+      <span><a href="#content">↑</a></span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var copy = {
+        ru: {
+          title: 'Политика конфиденциальности — LightGrow',
+          description: 'Политика конфиденциальности приложения LightGrow — люксметр для рассады. Приложение не собирает и не передаёт персональные данные.',
+          skip: 'Перейти к содержанию'
+        },
+        en: {
+          title: 'Privacy Policy — LightGrow',
+          description: 'Privacy Policy for LightGrow, a plant light meter. The app does not collect or transmit personal data.',
+          skip: 'Skip to content'
+        }
+      };
+
+      function apply(lang, persist) {
+        if (lang !== 'ru' && lang !== 'en') lang = 'en';
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+        document.title = copy[lang].title;
+        var description = document.querySelector('meta[name="description"]');
+        if (description) description.setAttribute('content', copy[lang].description);
+        var skip = document.querySelector('[data-skip]');
+        if (skip) skip.textContent = copy[lang].skip;
+        document.querySelectorAll('[data-set-lang]').forEach(function (link) {
+          if (link.getAttribute('data-set-lang') === lang) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        if (persist) {
+          try { localStorage.setItem('lightgrow-policy-lang', lang); } catch (e) {}
+        }
+      }
+
+      apply(document.documentElement.getAttribute('data-lang') || 'en', false);
+
+      document.querySelectorAll('[data-set-lang]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          var lang = link.getAttribute('data-set-lang');
+          apply(lang, true);
+          if (history.replaceState) {
+            history.replaceState(null, '', '?lang=' + lang);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
